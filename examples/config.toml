@@ -1,0 +1,30 @@
+# Example claude-notify configuration.
+# Lives at ~/.claude-notify/config.toml. Edit by hand or via `claude-notify config set`.
+
+# Master switch — disables every notification and sound when false.
+enabled = true
+
+# Independent toggles for the two output channels.
+notifications_enabled = true
+sound_enabled = true
+
+# Playback volume, 0.0 .. 1.0 (best-effort per platform).
+volume = 0.70
+
+# Logging verbosity: DEBUG | INFO | WARNING | ERROR.
+log_level = "INFO"
+
+# Claude finished its turn.
+[completion]
+enabled = true
+sound = ""          # "" => use the bundled completion.wav
+
+# Claude needs human input or permission.
+[approval]
+enabled = true
+sound = ""
+
+# A tool execution reported a failure.
+[error]
+enabled = true
+sound = ""
