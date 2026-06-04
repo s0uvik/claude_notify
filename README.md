@@ -15,18 +15,25 @@ matters.
 
 ## Quick Start
 
-1. **Install the tool:**
+1. **Clone and setup:**
    ```bash
-   uv tool install claude-notify
+   git clone https://github.com/souvik/claude-notify
+   cd claude-notify
+   uv sync --extra desktop
    ```
 
-2. **Register with Claude Code:**
+2. **Install as a local tool:**
+   ```bash
+   uv tool install --editable .
+   ```
+
+3. **Register with Claude Code:**
    ```bash
    claude-notify install
    ```
    *This detects your Claude Code configuration and wires in the hooks automatically.*
 
-3. **Verify it works:**
+4. **Verify it works:**
    ```bash
    claude-notify test
    ```
@@ -205,37 +212,6 @@ claude-notify/
 │   ├── installer.py             # install/uninstall logic
 │   └── assets/sounds/*.wav      # bundled cues
 └── tests/
-```
-
----
-
-## Release
-
-Publishing to PyPI (maintainers):
-
-```bash
-# 1. Bump the version in pyproject.toml and src/claude_notify/__init__.py,
-#    update CHANGELOG.md.
-
-# 2. Build with uv.
-uv build                 # -> dist/*.whl and dist/*.tar.gz
-
-# 3. Sanity-check the wheel includes the sound assets.
-python -m zipfile -l dist/claude_notify-*.whl | grep assets/sounds
-
-# 4. Publish.
-uv publish               # uses UV_PUBLISH_TOKEN or prompts
-
-# 5. Tag the release.
-git tag v0.1.0 && git push --tags
-```
-
-Verify a clean end-to-end install:
-
-```bash
-uv tool install claude-notify
-claude-notify install
-claude-notify test
 ```
 
 ---
